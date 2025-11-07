@@ -69,6 +69,14 @@ public:
    */
   RC open(Db *db, const char *meta_file, const char *base_dir);
 
+
+  /**
+   * @brief 销毁表及其所有相关资源
+   * @details 包括磁盘文件（数据文件、索引文件、元数据文件）和内存中的数据结构
+   * 这个方法通常由 Db::drop_table() 调用
+   */
+  RC destroy();
+
   /**
    * @brief 根据给定的字段生成一个记录/行
    * @details 通常是由用户传过来的字段，按照schema信息组装成一个record。

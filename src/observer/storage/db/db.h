@@ -70,6 +70,14 @@ public:
   RC create_table(const char *table_name, span<const AttrInfoSqlNode> attributes, const vector<string> &primary_keys,
       const StorageFormat storage_format = StorageFormat::ROW_FORMAT);
 
+
+    /**
+   * @brief 删除一个表
+   * @param table_name 表名
+   * @details 删除表及其所有相关资源，包括磁盘文件和内存中的数据结构
+   */
+  RC drop_table(const char *table_name);
+
   /**
    * @brief 根据表名查找表
    */

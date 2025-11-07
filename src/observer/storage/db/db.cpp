@@ -176,6 +176,37 @@ RC Db::create_table(const char *table_name, span<const AttrInfoSqlNode> attribut
   return RC::SUCCESS;
 }
 
+RC Db::drop_table(const char *table_name)
+{
+  RC rc = RC::SUCCESS;
+  
+  // 检查表是否存在
+  if (opened_tables_.count(table_name) == 0) {
+    LOG_WARN("Table %s does not exist.", table_name);
+    return RC::SCHEMA_TABLE_NOT_EXIST;
+  }
+
+  // 获取表对象
+  Table *table = opened_tables_[table_name];
+  
+  // 调用表的销毁方法
+  rc = table->destroy();
+  if (rc != RC::SUCCESS) {
+    LOG_ERROR("Failed to destroy table %s. rc=%d", table_name, rc);
+    return rc;
+  }
+
+  // 从 opened_tables_ 中移除
+  opened_tables_.erase(table_name);
+  
+  // 删除表对象，释放内存
+  delete table;
+  
+  LOG_INFO("Drop table success. table name=%s", table_name);
+  return RC::SUCCESS;
+}
+
+
 Table *Db::find_table(const char *table_name) const
 {
   unordered_map<string, Table *>::const_iterator iter = opened_tables_.find(table_name);
